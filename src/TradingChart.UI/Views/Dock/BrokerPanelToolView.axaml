@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TradingChart.UI.ViewModels.Dock"
+             x:Class="TradingChart.UI.Views.Dock.BrokerPanelToolView"
+             x:DataType="vm:BrokerPanelToolViewModel"
+             Background="#161A25">
+
+  <DockPanel>
+    <!-- Header -->
+    <Border DockPanel.Dock="Top" Height="28"
+            BorderBrush="#1C2030" BorderThickness="0,0,0,1"
+            Padding="8,0">
+      <TextBlock Text="BROKER STATUS" FontSize="10" FontWeight="Medium"
+                 Foreground="#787B86" VerticalAlignment="Center"/>
+    </Border>
+
+    <!-- Status -->
+    <StackPanel Margin="12,8" Spacing="8">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Ellipse Width="8" Height="8" Fill="#EF5350" VerticalAlignment="Center"/>
+        <TextBlock Text="Simulated" FontSize="13" Foreground="#D1D4DC" VerticalAlignment="Center"/>
+        <TextBlock Text="{Binding StatusText}" FontSize="11" Foreground="#787B86" VerticalAlignment="Center"/>
+      </StackPanel>
+    </StackPanel>
+  </DockPanel>
+</UserControl>

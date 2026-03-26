@@ -1,0 +1,562 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TradingChart.Domain</name>
+    </assembly>
+    <members>
+        <member name="T:TradingChart.Domain.Collections.CircularBuffer`1">
+            <summary>
+            Fixed-capacity ring buffer with O(1) append and O(1) indexed access.
+            Not thread-safe — callers must synchronise concurrent access.
+            </summary>
+            <typeparam name="T">Element type.</typeparam>
+        </member>
+        <member name="M:TradingChart.Domain.Collections.CircularBuffer`1.#ctor(System.Int32)">
+            <summary>Initialises a new <see cref="T:TradingChart.Domain.Collections.CircularBuffer`1"/> with the given capacity.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Collections.CircularBuffer`1.Count">
+            <inheritdoc/>
+        </member>
+        <member name="P:TradingChart.Domain.Collections.CircularBuffer`1.Capacity">
+            <summary>Maximum number of elements before oldest are overwritten.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Collections.CircularBuffer`1.IsFull">
+            <summary>True when the buffer has reached its capacity.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.Collections.CircularBuffer`1.Add(`0)">
+            <summary>Appends an item, overwriting the oldest if full.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Collections.CircularBuffer`1.Item(System.Int32)">
+            <summary>Gets the element at <paramref name="index"/>, where 0 is the oldest item.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.Collections.CircularBuffer`1.GetEnumerator">
+            <inheritdoc/>
+        </member>
+        <member name="T:TradingChart.Domain.Enums.AssetClass">
+            <summary>Represents the asset class of a financial instrument.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.AssetClass.Crypto">
+            <summary>Cryptocurrency assets.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.AssetClass.Equity">
+            <summary>Equity (stock) assets.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.AssetClass.Futures">
+            <summary>Futures contracts.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.AssetClass.Options">
+            <summary>Options contracts.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.AssetClass.Forex">
+            <summary>Foreign exchange (Forex) pairs.</summary>
+        </member>
+        <member name="T:TradingChart.Domain.Enums.AuthResult">
+            <summary>Outcome of an authentication attempt.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.AuthResult.Success">
+            <summary>Authentication succeeded.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.AuthResult.InvalidCredentials">
+            <summary>Username or password did not match.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.AuthResult.AccountLocked">
+            <summary>Account has been locked.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.AuthResult.SessionExpired">
+            <summary>The session token has expired.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.AuthResult.UserNotFound">
+            <summary>No user found with the given identifier.</summary>
+        </member>
+        <member name="T:TradingChart.Domain.Enums.BrokerType">
+            <summary>Supported broker / data-feed types.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.BrokerType.InteractiveBrokers">
+            <summary>Interactive Brokers TWS/Gateway.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.BrokerType.Alpaca">
+            <summary>Alpaca Markets.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.BrokerType.Binance">
+            <summary>Binance exchange.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.BrokerType.Simulated">
+            <summary>Simulated data provider for development and testing.</summary>
+        </member>
+        <member name="T:TradingChart.Domain.Enums.ConnectionState">
+            <summary>Represents the current broker connection state.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.ConnectionState.Disconnected">
+            <summary>Not connected.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.ConnectionState.Connecting">
+            <summary>Connection attempt in progress.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.ConnectionState.Connected">
+            <summary>Successfully connected.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.ConnectionState.Disconnecting">
+            <summary>Disconnection in progress.</summary>
+        </member>
+        <member name="T:TradingChart.Domain.Enums.SignalDirection">
+            <summary>Direction of a generated trading signal.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.SignalDirection.Long">
+            <summary>Bullish / buy signal.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.SignalDirection.Short">
+            <summary>Bearish / sell signal.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.SignalDirection.Neutral">
+            <summary>No directional bias.</summary>
+        </member>
+        <member name="T:TradingChart.Domain.Enums.Timeframe">
+            <summary>Represents a chart timeframe / bar interval.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.Timeframe.Second1">
+            <summary>1-second bars.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.Timeframe.Second5">
+            <summary>5-second bars.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.Timeframe.Minute1">
+            <summary>1-minute bars.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.Timeframe.Minute5">
+            <summary>5-minute bars.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.Timeframe.Minute15">
+            <summary>15-minute bars.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.Timeframe.Minute30">
+            <summary>30-minute bars.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.Timeframe.Hour1">
+            <summary>1-hour bars.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.Timeframe.Hour4">
+            <summary>4-hour bars.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.Timeframe.Daily">
+            <summary>Daily bars.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.Timeframe.Weekly">
+            <summary>Weekly bars.</summary>
+        </member>
+        <member name="T:TradingChart.Domain.Enums.UserRole">
+            <summary>Defines user permission levels.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.UserRole.Admin">
+            <summary>Full administrative access.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.UserRole.Trader">
+            <summary>Can trade and configure strategies.</summary>
+        </member>
+        <member name="F:TradingChart.Domain.Enums.UserRole.Viewer">
+            <summary>Read-only market data access.</summary>
+        </member>
+        <member name="T:TradingChart.Domain.Exceptions.AuthenticationException">
+            <summary>Thrown when an authentication operation fails unexpectedly.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.Exceptions.AuthenticationException.#ctor(System.String)">
+            <summary>Initialises a new <see cref="T:TradingChart.Domain.Exceptions.AuthenticationException"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.Exceptions.AuthenticationException.#ctor(System.String,System.Exception)">
+            <summary>Initialises a new <see cref="T:TradingChart.Domain.Exceptions.AuthenticationException"/> with an inner exception.</summary>
+        </member>
+        <member name="T:TradingChart.Domain.Exceptions.BrokerConnectionException">
+            <summary>Thrown when a broker connection operation fails.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.Exceptions.BrokerConnectionException.#ctor(System.String)">
+            <summary>Initialises a new <see cref="T:TradingChart.Domain.Exceptions.BrokerConnectionException"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.Exceptions.BrokerConnectionException.#ctor(System.String,System.Exception)">
+            <summary>Initialises a new <see cref="T:TradingChart.Domain.Exceptions.BrokerConnectionException"/> with an inner exception.</summary>
+        </member>
+        <member name="T:TradingChart.Domain.Exceptions.TradingChartException">
+            <summary>Base exception for all domain-level errors.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.Exceptions.TradingChartException.#ctor(System.String)">
+            <summary>Initialises a new <see cref="T:TradingChart.Domain.Exceptions.TradingChartException"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.Exceptions.TradingChartException.#ctor(System.String,System.Exception)">
+            <summary>Initialises a new <see cref="T:TradingChart.Domain.Exceptions.TradingChartException"/> with an inner exception.</summary>
+        </member>
+        <member name="T:TradingChart.Domain.Exceptions.WorkspaceException">
+            <summary>Thrown when a workspace operation fails.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.Exceptions.WorkspaceException.#ctor(System.String)">
+            <summary>Initialises a new <see cref="T:TradingChart.Domain.Exceptions.WorkspaceException"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.Exceptions.WorkspaceException.#ctor(System.String,System.Exception)">
+            <summary>Initialises a new <see cref="T:TradingChart.Domain.Exceptions.WorkspaceException"/> with an inner exception.</summary>
+        </member>
+        <member name="T:TradingChart.Domain.Models.Candle">
+            <summary>Represents a single OHLCV candlestick bar.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Candle.Symbol">
+            <summary>The instrument symbol.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Candle.Open">
+            <summary>Opening price.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Candle.High">
+            <summary>Highest price during the bar.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Candle.Low">
+            <summary>Lowest price during the bar.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Candle.Close">
+            <summary>Closing price.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Candle.Volume">
+            <summary>Total traded volume.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Candle.BuyVolume">
+            <summary>Buy-side volume (aggressor buys).</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Candle.SellVolume">
+            <summary>Sell-side volume (aggressor sells).</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Candle.Timestamp">
+            <summary>Bar open timestamp (UTC).</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Candle.Timeframe">
+            <summary>Timeframe / bar interval.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Candle.BrokerType">
+            <summary>Source broker.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Candle.IsPartial">
+            <summary>Whether this is a partial (still-forming) bar.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Candle.IsBullish">
+            <summary>True if the bar closed higher than it opened.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Candle.MidPrice">
+            <summary>Mid-point price of the bar.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Candle.BodySize">
+            <summary>Body height (absolute difference between open and close).</summary>
+        </member>
+        <member name="T:TradingChart.Domain.Models.DeltaBar">
+            <summary>Delta analysis metrics attached to a candle.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.DeltaBar.Candle">
+            <summary>The candle this delta bar describes.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.DeltaBar.Delta">
+            <summary>Net delta (buy volume minus sell volume) for this bar.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.DeltaBar.CumulativeDelta">
+            <summary>Running cumulative delta up to and including this bar.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.DeltaBar.MaxDelta">
+            <summary>Maximum intra-bar delta reached.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.DeltaBar.MinDelta">
+            <summary>Minimum intra-bar delta reached.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.DeltaBar.DeltaImbalance">
+            <summary>Ratio indicating relative imbalance (|buy - sell| / total volume).</summary>
+        </member>
+        <member name="T:TradingChart.Domain.Models.Instrument">
+            <summary>Describes a tradeable financial instrument.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Instrument.Symbol">
+            <summary>Ticker symbol.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Instrument.Name">
+            <summary>Human-readable name.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Instrument.AssetClass">
+            <summary>Asset class.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Instrument.Exchange">
+            <summary>Primary exchange or venue.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Instrument.TickSize">
+            <summary>Minimum price increment.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Instrument.LotSize">
+            <summary>Minimum trade quantity.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Instrument.Currency">
+            <summary>Settlement / pricing currency.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.Models.Instrument.ToString">
+            <inheritdoc/>
+        </member>
+        <member name="T:TradingChart.Domain.Models.MarketDepth">
+            <summary>Full order book snapshot for an instrument.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.MarketDepth.Symbol">
+            <summary>Instrument symbol.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.MarketDepth.Bids">
+            <summary>Bid side levels, sorted descending by price.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.MarketDepth.Asks">
+            <summary>Ask side levels, sorted ascending by price.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.MarketDepth.Timestamp">
+            <summary>Snapshot timestamp (UTC).</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.MarketDepth.BestBid">
+            <summary>Best bid price, or null if no bids.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.MarketDepth.BestAsk">
+            <summary>Best ask price, or null if no asks.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.MarketDepth.Spread">
+            <summary>Bid-ask spread, or null if incomplete.</summary>
+        </member>
+        <member name="T:TradingChart.Domain.Models.PriceLevel">
+            <summary>A single price level in an order book.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.PriceLevel.Price">
+            <summary>Price at this level.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.PriceLevel.Size">
+            <summary>Aggregate size at this level.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.PriceLevel.OrderCount">
+            <summary>Number of resting orders at this level.</summary>
+        </member>
+        <member name="T:TradingChart.Domain.Models.Tick">
+            <summary>Represents a single market trade or quote tick.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Tick.Symbol">
+            <summary>Instrument symbol.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Tick.Price">
+            <summary>Tick price.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Tick.Size">
+            <summary>Tick size (quantity traded).</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Tick.Timestamp">
+            <summary>Tick timestamp (UTC).</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Tick.BrokerType">
+            <summary>Source broker.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Tick.IsBid">
+            <summary>Whether this tick represents a bid quote.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Tick.IsAsk">
+            <summary>Whether this tick represents an ask quote.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.Tick.IsAggressorBuy">
+            <summary>Whether this tick is an aggressor buy (lifted the ask).</summary>
+        </member>
+        <member name="T:TradingChart.Domain.Models.TradingSignal">
+            <summary>A trading signal generated by a signal strategy.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.TradingSignal.SignalId">
+            <summary>Unique identifier for this signal instance.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.TradingSignal.Instrument">
+            <summary>The instrument this signal applies to.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.TradingSignal.Direction">
+            <summary>Signal direction.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.TradingSignal.Timestamp">
+            <summary>Signal generation timestamp (UTC).</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.TradingSignal.Timeframe">
+            <summary>Timeframe on which the signal was generated.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.TradingSignal.Strength">
+            <summary>Signal confidence/strength score from 0 (weakest) to 100 (strongest).</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.TradingSignal.Source">
+            <summary>Name / identifier of the strategy that generated this signal.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.TradingSignal.Metadata">
+            <summary>Arbitrary strategy-specific metadata.</summary>
+        </member>
+        <member name="T:TradingChart.Domain.Models.User">
+            <summary>Represents an application user.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.User.UserId">
+            <summary>Unique user identifier.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.User.Username">
+            <summary>Login username.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.User.PasswordHash">
+            <summary>BCrypt password hash.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.User.Role">
+            <summary>User role determining permissions.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.User.CreatedAt">
+            <summary>UTC timestamp when the account was created.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.User.IsLocked">
+            <summary>Whether this account is locked out.</summary>
+        </member>
+        <member name="T:TradingChart.Domain.Models.UserSession">
+            <summary>Represents an active authenticated user session.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.UserSession.SessionId">
+            <summary>Unique session identifier.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.UserSession.UserId">
+            <summary>The authenticated user's identifier.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.UserSession.Username">
+            <summary>The authenticated user's display name.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.UserSession.LoginTime">
+            <summary>UTC time the session was established.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.UserSession.ExpiresAt">
+            <summary>UTC time after which the session is invalid.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.UserSession.IsRemembered">
+            <summary>Whether the session expiry is extended (remember me).</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.UserSession.IsValid">
+            <summary>True when the session has not yet expired.</summary>
+        </member>
+        <member name="T:TradingChart.Domain.Models.VolumeNode">
+            <summary>A single price-row in a Volume Profile histogram.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.VolumeNode.Price">
+            <summary>Price level represented by this node.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.VolumeNode.BuyVolume">
+            <summary>Volume traded on the buy side at this price.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.VolumeNode.SellVolume">
+            <summary>Volume traded on the sell side at this price.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.VolumeNode.TotalVolume">
+            <summary>Total volume (buy + sell).</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.VolumeNode.IsPOC">
+            <summary>True if this is the Point of Control (highest volume node).</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.VolumeNode.IsVAH">
+            <summary>True if this node is at or above the Value Area High.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.VolumeNode.IsVAL">
+            <summary>True if this node is at or below the Value Area Low.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.VolumeNode.Delta">
+            <summary>Delta (buy minus sell) volume.</summary>
+        </member>
+        <member name="T:TradingChart.Domain.Models.VolumeProfile">
+            <summary>Volume Profile for a symbol over a given timeframe.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.VolumeProfile.Symbol">
+            <summary>Instrument symbol.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.VolumeProfile.Timeframe">
+            <summary>Timeframe used to build this profile.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.VolumeProfile.Levels">
+            <summary>All price-volume nodes, ordered by price ascending.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.VolumeProfile.POC">
+            <summary>Point of Control price (highest volume node).</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.VolumeProfile.VAH">
+            <summary>Value Area High price.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.Models.VolumeProfile.VAL">
+            <summary>Value Area Low price.</summary>
+        </member>
+        <member name="T:TradingChart.Domain.ValueObjects.Price">
+            <summary>Immutable value object wrapping a decimal price with comparison semantics.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.ValueObjects.Price.Value">
+            <summary>The raw decimal value of the price.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.ValueObjects.Price.#ctor(System.Decimal)">
+            <summary>Initialises a new <see cref="T:TradingChart.Domain.ValueObjects.Price"/>.</summary>
+            <param name="value">The price value; must be non-negative.</param>
+            <exception cref="T:System.ArgumentOutOfRangeException">Thrown if value is negative.</exception>
+        </member>
+        <member name="M:TradingChart.Domain.ValueObjects.Price.CompareTo(TradingChart.Domain.ValueObjects.Price)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Domain.ValueObjects.Price.op_GreaterThan(TradingChart.Domain.ValueObjects.Price,TradingChart.Domain.ValueObjects.Price)">
+            <summary>Returns true if this price is greater than <paramref name="other"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.ValueObjects.Price.op_LessThan(TradingChart.Domain.ValueObjects.Price,TradingChart.Domain.ValueObjects.Price)">
+            <summary>Returns true if this price is less than <paramref name="other"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.ValueObjects.Price.op_GreaterThanOrEqual(TradingChart.Domain.ValueObjects.Price,TradingChart.Domain.ValueObjects.Price)">
+            <summary>Returns true if this price is greater than or equal to <paramref name="other"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.ValueObjects.Price.op_LessThanOrEqual(TradingChart.Domain.ValueObjects.Price,TradingChart.Domain.ValueObjects.Price)">
+            <summary>Returns true if this price is less than or equal to <paramref name="other"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.ValueObjects.Price.op_Addition(TradingChart.Domain.ValueObjects.Price,TradingChart.Domain.ValueObjects.Price)">
+            <summary>Adds two prices.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.ValueObjects.Price.op_Subtraction(TradingChart.Domain.ValueObjects.Price,TradingChart.Domain.ValueObjects.Price)">
+            <summary>Subtracts two prices.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.ValueObjects.Price.op_Implicit(System.Decimal)~TradingChart.Domain.ValueObjects.Price">
+            <summary>Implicit conversion from <see cref="T:System.Decimal"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.ValueObjects.Price.op_Implicit(TradingChart.Domain.ValueObjects.Price)~System.Decimal">
+            <summary>Implicit conversion to <see cref="T:System.Decimal"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.ValueObjects.Price.ToString">
+            <inheritdoc/>
+        </member>
+        <member name="T:TradingChart.Domain.ValueObjects.Symbol">
+            <summary>Immutable value object representing a trading instrument symbol.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.ValueObjects.Symbol.Value">
+            <summary>The underlying string value of the symbol.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.ValueObjects.Symbol.#ctor(System.String)">
+            <summary>Initialises a new <see cref="T:TradingChart.Domain.ValueObjects.Symbol"/> with the given value.</summary>
+            <param name="value">The symbol string (e.g. "NQ", "AAPL").</param>
+            <exception cref="T:System.ArgumentException">Thrown if value is null or whitespace.</exception>
+        </member>
+        <member name="M:TradingChart.Domain.ValueObjects.Symbol.op_Implicit(System.String)~TradingChart.Domain.ValueObjects.Symbol">
+            <summary>Implicit conversion from <see cref="T:System.String"/> to <see cref="T:TradingChart.Domain.ValueObjects.Symbol"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.ValueObjects.Symbol.op_Implicit(TradingChart.Domain.ValueObjects.Symbol)~System.String">
+            <summary>Implicit conversion from <see cref="T:TradingChart.Domain.ValueObjects.Symbol"/> to <see cref="T:System.String"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.ValueObjects.Symbol.ToString">
+            <inheritdoc/>
+        </member>
+        <member name="T:TradingChart.Domain.ValueObjects.TimeRange">
+            <summary>Immutable value object representing a closed time range.</summary>
+        </member>
+        <member name="P:TradingChart.Domain.ValueObjects.TimeRange.From">
+            <summary>Start of the range (inclusive).</summary>
+        </member>
+        <member name="P:TradingChart.Domain.ValueObjects.TimeRange.To">
+            <summary>End of the range (inclusive).</summary>
+        </member>
+        <member name="P:TradingChart.Domain.ValueObjects.TimeRange.Duration">
+            <summary>Duration of the range.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.ValueObjects.TimeRange.#ctor(System.DateTimeOffset,System.DateTimeOffset)">
+            <summary>Initialises a new <see cref="T:TradingChart.Domain.ValueObjects.TimeRange"/>.</summary>
+            <param name="from">Start timestamp.</param>
+            <param name="to">End timestamp; must be after <paramref name="from"/>.</param>
+            <exception cref="T:System.ArgumentException">Thrown if <paramref name="to"/> is before <paramref name="from"/>.</exception>
+        </member>
+        <member name="M:TradingChart.Domain.ValueObjects.TimeRange.Contains(System.DateTimeOffset)">
+            <summary>Returns true if the given timestamp falls within this range.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.ValueObjects.TimeRange.Overlaps(TradingChart.Domain.ValueObjects.TimeRange)">
+            <summary>Returns true if this range overlaps with <paramref name="other"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Domain.ValueObjects.TimeRange.ToString">
+            <inheritdoc/>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,36 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TradingChart.UI.ViewModels"
+             x:Class="TradingChart.UI.Views.InstrumentSearchView"
+             x:DataType="vm:InstrumentSearchViewModel">
+
+  <DockPanel>
+    <TextBlock DockPanel.Dock="Top" Text="Instruments"
+               FontWeight="Bold" Foreground="#e94560" Margin="0,0,0,8"/>
+
+    <StackPanel DockPanel.Dock="Top" Spacing="6" Margin="0,0,0,8">
+      <TextBox Text="{Binding SearchQuery}"
+               Watermark="Search symbol..."
+               Background="#0f3460" Foreground="White"/>
+      <Button Content="Search"
+              Command="{Binding SearchCommand}"
+              HorizontalAlignment="Stretch"
+              Background="#26a69a" Foreground="White"/>
+      <ProgressBar IsVisible="{Binding IsSearching}"
+                   IsIndeterminate="True" Height="2"/>
+    </StackPanel>
+
+    <ListBox ItemsSource="{Binding Results}"
+             SelectedItem="{Binding SelectedInstrument}"
+             Background="Transparent">
+      <ListBox.ItemTemplate>
+        <DataTemplate>
+          <StackPanel Spacing="2">
+            <TextBlock Text="{Binding Symbol}" FontWeight="Bold" Foreground="#e0e0e0"/>
+            <TextBlock Text="{Binding Name}"   FontSize="10"    Foreground="#888"/>
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </DockPanel>
+</UserControl>

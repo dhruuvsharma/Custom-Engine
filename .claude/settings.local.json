@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet new:*)",
+      "Bash(mkdir -p src/TradingChart.Domain src/TradingChart.Application src/TradingChart.Infrastructure src/TradingChart.UI)",
+      "Bash(mkdir -p tests/TradingChart.Domain.Tests tests/TradingChart.Application.Tests tests/TradingChart.Infrastructure.Tests)",
+      "Bash(dotnet sln:*)",
+      "Bash(dotnet add:*)",
+      "Bash(dotnet build:*)",
+      "Bash(dotnet restore:*)",
+      "Bash(ls:*)",
+      "Bash(grep -r AvaloniaScheduler '/d/Claude/Custom Engine/src/' --include=*.cs)",
+      "Bash(dotnet script:*)",
+      "Bash(find 'D:/Claude/Custom Engine' -name *.dll -path *Dock*)",
+      "Bash(find 'D:/Claude/Custom Engine' -path *packages* -name *.dll -iname *dock*)",
+      "Bash(cp \"D:/Claude/Custom Engine/src/TradingChart.UI/bin/Debug/net8.0/Dock.Model.ReactiveUI.dll\" \"C:/Users/dhruv/AppData/Local/Temp/DockInspect/\")",
+      "Bash(cp \"D:/Claude/Custom Engine/src/TradingChart.UI/bin/Debug/net8.0/Dock.Model.dll\" \"C:/Users/dhruv/AppData/Local/Temp/DockInspect/\")",
+      "Bash(\"C:/Users/dhruv/AppData/Local/Temp/DockInspect/Program.cs\":*)",
+      "Read(//c/Users/dhruv/AppData/Local/Temp/DockInspect/**)",
+      "Bash(dotnet run:*)",
+      "Bash(find /c/Users/dhruv/.nuget/packages/dock.avalonia -name *.dll)"
+    ]
+  }
+}

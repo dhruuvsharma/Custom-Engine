@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TradingChart.UI.ViewModels.Dock"
+             x:Class="TradingChart.UI.Views.Dock.SignalLogToolView"
+             x:DataType="vm:SignalLogViewModel"
+             Background="#161A25">
+
+  <DockPanel>
+    <!-- Header -->
+    <Border DockPanel.Dock="Top" Height="28"
+            BorderBrush="#1C2030" BorderThickness="0,0,0,1"
+            Padding="8,0">
+      <Grid>
+        <TextBlock Text="SIGNAL LOG" FontSize="10" FontWeight="Medium"
+                   Foreground="#787B86" VerticalAlignment="Center"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="4">
+          <Button Content="Pause" Command="{Binding TogglePauseCommand}"
+                  Height="20" Padding="6,0" FontSize="10"
+                  Background="#2A2E39" Foreground="#787B86" BorderThickness="0"/>
+          <Button Content="Clear" Command="{Binding ClearCommand}"
+                  Height="20" Padding="6,0" FontSize="10"
+                  Background="#2A2E39" Foreground="#787B86" BorderThickness="0"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Signal list -->
+    <ScrollViewer>
+      <ItemsControl ItemsSource="{Binding Entries}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:SignalLogEntryViewModel">
+            <Grid ColumnDefinitions="60,60,50,60,80,60,*"
+                  Height="28" Margin="8,0">
+              <TextBlock Grid.Column="0" Text="{Binding Time}"
+                         FontSize="10" Foreground="#787B86" VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="1" Text="{Binding Symbol}"
+                         FontSize="12" FontWeight="Bold" Foreground="#D1D4DC" VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="2" Text="{Binding Timeframe}"
+                         FontSize="10" Foreground="#4C525E" VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="3" Text="{Binding Direction}"
+                         FontSize="11" Foreground="#26A69A" VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="4" Text="{Binding Strategy}"
+                         FontSize="10" Foreground="#787B86" VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="6" Text="{Binding Details}"
+                         FontSize="10" Foreground="#4C525E" VerticalAlignment="Center"
+                         TextTrimming="CharacterEllipsis"/>
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

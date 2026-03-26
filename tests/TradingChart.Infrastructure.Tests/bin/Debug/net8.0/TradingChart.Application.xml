@@ -1,0 +1,707 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TradingChart.Application</name>
+    </assembly>
+    <members>
+        <member name="T:TradingChart.Application.DTOs.Auth.LoginRequestDto">
+            <summary>Data required to initiate an authentication request.</summary>
+        </member>
+        <member name="M:TradingChart.Application.DTOs.Auth.LoginRequestDto.#ctor(System.String,System.String,System.Boolean)">
+            <summary>Data required to initiate an authentication request.</summary>
+        </member>
+        <member name="T:TradingChart.Application.DTOs.Auth.LoginResultDto">
+            <summary>Outcome of an authentication attempt.</summary>
+        </member>
+        <member name="M:TradingChart.Application.DTOs.Auth.LoginResultDto.#ctor(TradingChart.Domain.Enums.AuthResult,TradingChart.Application.DTOs.Auth.UserSessionDto)">
+            <summary>Outcome of an authentication attempt.</summary>
+        </member>
+        <member name="P:TradingChart.Application.DTOs.Auth.LoginResultDto.IsSuccess">
+            <summary>True when authentication succeeded.</summary>
+        </member>
+        <member name="T:TradingChart.Application.DTOs.Auth.UserSessionDto">
+            <summary>Transferable representation of an active user session.</summary>
+        </member>
+        <member name="M:TradingChart.Application.DTOs.Auth.UserSessionDto.#ctor(System.String,System.String,System.String,System.DateTimeOffset,System.DateTimeOffset,System.Boolean)">
+            <summary>Transferable representation of an active user session.</summary>
+        </member>
+        <member name="T:TradingChart.Application.DTOs.CandleDto">
+            <summary>Data-transfer object for candle data crossing layer boundaries.</summary>
+        </member>
+        <member name="T:TradingChart.Application.DTOs.SignalDto">
+            <summary>Data-transfer object for a generated trading signal.</summary>
+        </member>
+        <member name="T:TradingChart.Application.DTOs.TickDto">
+            <summary>Data-transfer object for tick data crossing layer boundaries.</summary>
+        </member>
+        <member name="T:TradingChart.Application.DTOs.Workspace.WorkspaceDto">
+            <summary>Snapshot of a named workspace configuration.</summary>
+        </member>
+        <member name="P:TradingChart.Application.DTOs.Workspace.WorkspaceDto.Name">
+            <summary>Unique workspace name.</summary>
+        </member>
+        <member name="P:TradingChart.Application.DTOs.Workspace.WorkspaceDto.SavedAt">
+            <summary>UTC timestamp when this snapshot was saved.</summary>
+        </member>
+        <member name="P:TradingChart.Application.DTOs.Workspace.WorkspaceDto.DockLayoutJson">
+            <summary>Serialised dock layout JSON.</summary>
+        </member>
+        <member name="P:TradingChart.Application.DTOs.Workspace.WorkspaceDto.WatchlistSymbols">
+            <summary>Symbols on the watchlist at the time of save.</summary>
+        </member>
+        <member name="P:TradingChart.Application.DTOs.Workspace.WorkspaceDto.OpenDocuments">
+            <summary>Open chart documents at the time of save.</summary>
+        </member>
+        <member name="T:TradingChart.Application.DTOs.Workspace.OpenDocumentDto">
+            <summary>Describes a single open chart document within a workspace.</summary>
+        </member>
+        <member name="M:TradingChart.Application.DTOs.Workspace.OpenDocumentDto.#ctor(System.String,System.String)">
+            <summary>Describes a single open chart document within a workspace.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Factories.BrokerDataProviderFactory">
+            <summary>
+            Resolves <see cref="T:TradingChart.Application.Interfaces.Data.IBrokerDataProvider"/> instances from the DI container
+            using keyed service registration.
+            </summary>
+        </member>
+        <member name="P:TradingChart.Application.Factories.BrokerDataProviderFactory.SupportedBrokers">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Factories.BrokerDataProviderFactory.#ctor(System.IServiceProvider,Microsoft.Extensions.Logging.ILogger{TradingChart.Application.Factories.BrokerDataProviderFactory})">
+            <summary>Initialises a new <see cref="T:TradingChart.Application.Factories.BrokerDataProviderFactory"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Factories.BrokerDataProviderFactory.Create(TradingChart.Domain.Enums.BrokerType)">
+            <inheritdoc/>
+        </member>
+        <member name="T:TradingChart.Application.Factories.SignalStrategyFactory">
+            <summary>
+            Registry and factory for <see cref="T:TradingChart.Application.Interfaces.Signals.ISignalStrategy"/> instances.
+            Supports runtime registration via <see cref="M:TradingChart.Application.Factories.SignalStrategyFactory.Register(System.String,System.Func{TradingChart.Application.Interfaces.Signals.ISignalStrategy})"/>.
+            </summary>
+        </member>
+        <member name="P:TradingChart.Application.Factories.SignalStrategyFactory.RegisteredStrategyIds">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Factories.SignalStrategyFactory.#ctor(Microsoft.Extensions.Logging.ILogger{TradingChart.Application.Factories.SignalStrategyFactory})">
+            <summary>Initialises a new <see cref="T:TradingChart.Application.Factories.SignalStrategyFactory"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Factories.SignalStrategyFactory.Create(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Factories.SignalStrategyFactory.Register(System.String,System.Func{TradingChart.Application.Interfaces.Signals.ISignalStrategy})">
+            <inheritdoc/>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.Auth.ICurrentSessionStore">
+            <summary>In-process holder for the currently authenticated session.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Interfaces.Auth.ICurrentSessionStore.Current">
+            <summary>The active session, or null.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Auth.ICurrentSessionStore.Set(TradingChart.Application.DTOs.Auth.UserSessionDto)">
+            <summary>Stores the active session.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Auth.ICurrentSessionStore.Clear">
+            <summary>Clears the stored session.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.Auth.ILoginService">
+            <summary>Authenticates users and establishes sessions.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Auth.ILoginService.AuthenticateAsync(System.String,System.String,System.Boolean,System.Threading.CancellationToken)">
+            <summary>Attempts to authenticate with the given credentials.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.Auth.ISessionService">
+            <summary>Manages the lifecycle of user sessions.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Interfaces.Auth.ISessionService.CurrentSession">
+            <summary>The currently active session, or null if not logged in.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Auth.ISessionService.HasActiveSession">
+            <summary>True when a valid session is present.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Auth.ISessionService.CreateSessionAsync(TradingChart.Domain.Models.User,System.Boolean,System.Threading.CancellationToken)">
+            <summary>Creates and stores a new session for the given user.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Auth.ISessionService.ValidateSessionAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Validates a session identifier against stored session data.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Auth.ISessionService.EndSessionAsync(System.Threading.CancellationToken)">
+            <summary>Terminates the current session.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.Auth.IUserRepository">
+            <summary>Persistence contract for user accounts.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Auth.IUserRepository.FindByUsernameAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Finds a user by their username (case-insensitive).</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Auth.IUserRepository.FindByIdAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Finds a user by their unique identifier.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Auth.IUserRepository.CreateUserAsync(TradingChart.Domain.Models.User,System.Threading.CancellationToken)">
+            <summary>Persists a new user account.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Auth.IUserRepository.UpdateUserAsync(TradingChart.Domain.Models.User,System.Threading.CancellationToken)">
+            <summary>Updates an existing user account.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Auth.IUserRepository.AnyUserExistsAsync(System.Threading.CancellationToken)">
+            <summary>Returns true when at least one user exists in the store.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.Charting.IChartingEngine">
+            <summary>High-level charting engine — coordinates data retrieval for chart display.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Charting.IChartingEngine.LoadHistoricalCandlesAsync(TradingChart.Domain.Models.Instrument,TradingChart.Domain.Enums.Timeframe,System.Int32,System.Threading.CancellationToken)">
+            <summary>Loads historical candles for display.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Charting.IChartingEngine.ComputeVolumeProfile(System.Collections.Generic.IEnumerable{TradingChart.Domain.Models.Candle},TradingChart.Domain.ValueObjects.Symbol,TradingChart.Domain.Enums.Timeframe)">
+            <summary>Computes the volume profile for a given candle set.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Charting.IChartingEngine.ComputeDeltaBars(System.Collections.Generic.IEnumerable{TradingChart.Domain.Models.Candle})">
+            <summary>Computes delta bars for a given candle set.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.Charting.IIndicatorRenderer">
+            <summary>
+            Provides computed indicator data ready for rendering on the chart.
+            Implementations should be stateless and operate on the supplied candle array.
+            </summary>
+        </member>
+        <member name="P:TradingChart.Application.Interfaces.Charting.IIndicatorRenderer.DisplayName">
+            <summary>Indicator display name shown in the legend.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Charting.IIndicatorRenderer.Compute(System.Collections.Generic.IReadOnlyList{TradingChart.Domain.Models.Candle})">
+            <summary>Computes indicator values aligned to the candle array.</summary>
+            <returns>Array of nullable doubles, same length as <paramref name="candles"/>.</returns>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.Data.IBrokerDataProvider">
+            <summary>
+            Abstraction over a market-data source / broker connection.
+            Each concrete implementation wraps one specific broker API.
+            </summary>
+        </member>
+        <member name="P:TradingChart.Application.Interfaces.Data.IBrokerDataProvider.BrokerType">
+            <summary>Identifies which broker this provider targets.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Interfaces.Data.IBrokerDataProvider.IsConnected">
+            <summary>True when the underlying connection is active.</summary>
+        </member>
+        <member name="E:TradingChart.Application.Interfaces.Data.IBrokerDataProvider.ConnectionStateChanged">
+            <summary>Raised when the connection state transitions.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Data.IBrokerDataProvider.ConnectAsync(System.Threading.CancellationToken)">
+            <summary>Establishes the broker connection.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Data.IBrokerDataProvider.DisconnectAsync">
+            <summary>Gracefully closes the broker connection.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Data.IBrokerDataProvider.GetHistoricalCandlesAsync(TradingChart.Domain.Models.Instrument,TradingChart.Domain.Enums.Timeframe,TradingChart.Domain.ValueObjects.TimeRange,System.Threading.CancellationToken)">
+            <summary>Retrieves historical OHLCV candles for the given instrument and range.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Data.IBrokerDataProvider.StreamTicksAsync(TradingChart.Domain.Models.Instrument,System.Threading.CancellationToken)">
+            <summary>Streams live tick events for the given instrument.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Data.IBrokerDataProvider.StreamDepthAsync(TradingChart.Domain.Models.Instrument,System.Threading.CancellationToken)">
+            <summary>Streams live order-book snapshots for the given instrument.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Data.IBrokerDataProvider.SearchInstrumentsAsync(System.String,System.Nullable{TradingChart.Domain.Enums.AssetClass},System.Threading.CancellationToken)">
+            <summary>Searches for instruments matching the query string and optional asset class filter.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.Data.ConnectionStateChangedEventArgs">
+            <summary>Arguments for the <see cref="E:TradingChart.Application.Interfaces.Data.IBrokerDataProvider.ConnectionStateChanged"/> event.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Interfaces.Data.ConnectionStateChangedEventArgs.NewState">
+            <summary>New connection state.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Interfaces.Data.ConnectionStateChangedEventArgs.PreviousState">
+            <summary>Previous connection state.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Interfaces.Data.ConnectionStateChangedEventArgs.ErrorMessage">
+            <summary>Optional error message if the state change was caused by a fault.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Data.ConnectionStateChangedEventArgs.#ctor(TradingChart.Domain.Enums.ConnectionState,TradingChart.Domain.Enums.ConnectionState,System.String)">
+            <summary>Initialises a new <see cref="T:TradingChart.Application.Interfaces.Data.ConnectionStateChangedEventArgs"/>.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.Data.ICandleRepository">
+            <summary>Persistence abstraction for candle data.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Data.ICandleRepository.SaveAsync(System.Collections.Generic.IEnumerable{TradingChart.Domain.Models.Candle},System.Threading.CancellationToken)">
+            <summary>Persists a collection of candles.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Data.ICandleRepository.GetAsync(TradingChart.Domain.ValueObjects.Symbol,TradingChart.Domain.Enums.Timeframe,TradingChart.Domain.ValueObjects.TimeRange,System.Threading.CancellationToken)">
+            <summary>Retrieves candles for the given symbol, timeframe and date range.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Data.ICandleRepository.GetLatestAsync(TradingChart.Domain.ValueObjects.Symbol,TradingChart.Domain.Enums.Timeframe,System.Int32,System.Threading.CancellationToken)">
+            <summary>Returns the most recent N candles for a symbol and timeframe.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.Data.IMarketDataAggregator">
+            <summary>
+            Aggregates market data streams from a broker and exposes them
+            as typed Rx observables consumable by the UI and signal engine.
+            </summary>
+        </member>
+        <member name="P:TradingChart.Application.Interfaces.Data.IMarketDataAggregator.CandleStream">
+            <summary>Observable stream of closed (and partial) candles.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Interfaces.Data.IMarketDataAggregator.TickStream">
+            <summary>Observable stream of raw ticks.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Interfaces.Data.IMarketDataAggregator.DepthStream">
+            <summary>Observable stream of order-book depth snapshots.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Data.IMarketDataAggregator.SubscribeAsync(TradingChart.Domain.Models.Instrument,TradingChart.Domain.Enums.Timeframe,System.Threading.CancellationToken)">
+            <summary>Subscribes to live data for the given instrument and timeframe.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Data.IMarketDataAggregator.UnsubscribeAsync(TradingChart.Domain.Models.Instrument)">
+            <summary>Unsubscribes from data for the given instrument.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.Data.ITickStream">
+            <summary>Represents a raw tick data stream (source side).</summary>
+        </member>
+        <member name="P:TradingChart.Application.Interfaces.Data.ITickStream.Ticks">
+            <summary>Observable of incoming ticks.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Data.ITickStream.StartAsync(System.Threading.CancellationToken)">
+            <summary>Starts the stream.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Data.ITickStream.StopAsync">
+            <summary>Stops the stream.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.Factories.IBrokerDataProviderFactory">
+            <summary>Abstract factory for creating broker data provider instances.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Interfaces.Factories.IBrokerDataProviderFactory.SupportedBrokers">
+            <summary>List of broker types this factory can create.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Factories.IBrokerDataProviderFactory.Create(TradingChart.Domain.Enums.BrokerType)">
+            <summary>Creates (or retrieves) a data provider for the specified broker type.</summary>
+            <exception cref="T:System.NotSupportedException">Thrown if the broker type is not supported.</exception>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.Factories.IChartDocumentViewModelFactory">
+            <summary>Creates new chart document view model instances.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Factories.IChartDocumentViewModelFactory.Create(TradingChart.Domain.Models.Instrument,TradingChart.Domain.Enums.Timeframe)">
+            <summary>Creates a chart document view model for the given instrument and timeframe.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.Factories.ISignalStrategyFactory">
+            <summary>Factory for resolving signal strategy instances by identifier.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Interfaces.Factories.ISignalStrategyFactory.RegisteredStrategyIds">
+            <summary>All strategy identifiers registered with this factory.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Factories.ISignalStrategyFactory.Create(System.String)">
+            <summary>Creates the strategy matching the given identifier.</summary>
+            <exception cref="T:System.Collections.Generic.KeyNotFoundException">Thrown if the strategy is not registered.</exception>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Factories.ISignalStrategyFactory.Register(System.String,System.Func{TradingChart.Application.Interfaces.Signals.ISignalStrategy})">
+            <summary>Registers an additional strategy at runtime.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.Navigation.INavigationService">
+            <summary>Coordinates top-level application navigation between screens.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Navigation.INavigationService.NavigateToSplash">
+            <summary>Navigates to the splash screen.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Navigation.INavigationService.NavigateToLoginAsync(System.Threading.CancellationToken)">
+            <summary>Navigates to the login screen.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Navigation.INavigationService.NavigateToMain">
+            <summary>Navigates to the main application window.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.Signals.ISignalEngine">
+            <summary>
+            Orchestrates multiple signal strategies against live market data.
+            </summary>
+        </member>
+        <member name="P:TradingChart.Application.Interfaces.Signals.ISignalEngine.SignalStream">
+            <summary>Observable stream of generated signals across all active strategies.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Signals.ISignalEngine.AddStrategy(System.String)">
+            <summary>Activates a strategy by its identifier.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Signals.ISignalEngine.RemoveStrategy(System.String)">
+            <summary>Deactivates a strategy by its identifier.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Interfaces.Signals.ISignalEngine.ActiveStrategyIds">
+            <summary>Returns the identifiers of all currently active strategies.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Signals.ISignalEngine.ProcessCandleAsync(TradingChart.Domain.Models.Candle,System.Collections.Generic.IEnumerable{TradingChart.Domain.Models.Tick},System.Threading.CancellationToken)">
+            <summary>Feeds new candle data into all active strategies.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.Signals.ISignalStrategy">
+            <summary>
+            Encapsulates a signal-generation algorithm.
+            Strategies are stateless and compute signals from the supplied candle + tick data.
+            </summary>
+        </member>
+        <member name="P:TradingChart.Application.Interfaces.Signals.ISignalStrategy.StrategyId">
+            <summary>Unique string identifier used for factory resolution.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Interfaces.Signals.ISignalStrategy.DisplayName">
+            <summary>Human-readable name shown in the UI.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Signals.ISignalStrategy.ComputeAsync(System.Collections.Generic.IEnumerable{TradingChart.Domain.Models.Candle},System.Collections.Generic.IEnumerable{TradingChart.Domain.Models.Tick},System.Threading.CancellationToken)">
+            <summary>
+            Analyses the supplied candle history and recent ticks and yields
+            zero or more trading signals.
+            </summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.UI.IDockLayoutService">
+            <summary>Persists and restores the dock panel layout.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.UI.IDockLayoutService.SaveLayoutAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Saves the current layout JSON.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.UI.IDockLayoutService.RestoreLastLayoutAsync(System.Threading.CancellationToken)">
+            <summary>Loads the last saved layout JSON, or null if none exists.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.UI.IDockLayoutService.ResetToDefaultLayoutAsync(System.Threading.CancellationToken)">
+            <summary>Deletes the saved layout, forcing default on next restore.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.UI.IIconResolver">
+            <summary>Resolves application icon assets from the embedded resource path.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.UI.IIconResolver.ResolveApplicationIcon">
+            <summary>Returns the path to the primary application .ico file, or null.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.UI.IIconResolver.ResolveApplicationLogo">
+            <summary>Returns the path to the primary application .png logo, or null.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.UI.ILoadingScreenService">
+            <summary>Controls the loading screen stage and progress reporting.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.UI.ILoadingScreenService.ReportProgress(System.String,System.Double)">
+            <summary>Reports a new stage message and target progress value.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.UI.ILoadingScreenService.Complete">
+            <summary>Marks loading as complete.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.UI.ILogViewerBuffer">
+            <summary>Holds the rolling log buffer consumed by the log viewer window.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Interfaces.UI.ILogViewerBuffer.NewLine">
+            <summary>Observable sequence of new log lines as they are written.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.UI.ILogViewerBuffer.GetLines">
+            <summary>Returns the current buffer contents (most recent last).</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.UI.IScreenshotService">
+            <summary>Captures chart screenshots to disk.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.UI.IScreenshotService.CaptureActiveChartAsync(System.Threading.CancellationToken)">
+            <summary>Saves a PNG screenshot of the active chart to the user's Desktop.</summary>
+            <returns>The full path of the saved file.</returns>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.UI.ITabManagerService">
+            <summary>Manages the set of open chart document tabs.</summary>
+        </member>
+        <member name="E:TradingChart.Application.Interfaces.UI.ITabManagerService.DocumentOpened">
+            <summary>Raised when a new document tab is opened.</summary>
+        </member>
+        <member name="E:TradingChart.Application.Interfaces.UI.ITabManagerService.DocumentClosed">
+            <summary>Raised when a document tab is closed.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.UI.IToastNotificationService">
+            <summary>Displays transient toast notification overlays.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.UI.IToastNotificationService.Show(System.String,System.TimeSpan)">
+            <summary>Shows a toast with the given message for the specified duration.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.UI.IWindowManager">
+            <summary>Controls the lifecycle of all top-level application windows.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.UI.IWindowManager.ShowSplashWindow">
+            <summary>Shows the splash window.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.UI.IWindowManager.CloseSplashWindow">
+            <summary>Closes the splash window.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.UI.IWindowManager.ShowLoginWindowAsync(System.Threading.CancellationToken)">
+            <summary>Shows the login window and awaits the result.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.UI.IWindowManager.ShowMainWindow">
+            <summary>Shows the main application window.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.UI.IWindowManager.ShowInputDialogAsync(System.String,System.String,System.Threading.CancellationToken)">
+            <summary>Shows a small input dialog and returns the entered string, or null if cancelled.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.UI.IWindowManager.ShowAboutWindow">
+            <summary>Shows the About window.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Interfaces.Workspace.IWorkspaceService">
+            <summary>Persists and restores named workspace snapshots.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Interfaces.Workspace.IWorkspaceService.LastActiveWorkspace">
+            <summary>Name of the most recently loaded workspace.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Workspace.IWorkspaceService.SaveWorkspaceAsync(TradingChart.Application.DTOs.Workspace.WorkspaceDto,System.Threading.CancellationToken)">
+            <summary>Saves the current workspace under the given name.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Workspace.IWorkspaceService.LoadWorkspaceAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Loads a saved workspace by name.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Workspace.IWorkspaceService.DeleteWorkspaceAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Deletes a saved workspace.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Interfaces.Workspace.IWorkspaceService.GetWorkspaceNamesAsync(System.Threading.CancellationToken)">
+            <summary>Returns the names of all saved workspaces.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Mappers.CandleMapper">
+            <summary>Maps between <see cref="T:TradingChart.Domain.Models.Candle"/> domain objects and <see cref="T:TradingChart.Application.DTOs.CandleDto"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Mappers.CandleMapper.ToDto(TradingChart.Domain.Models.Candle)">
+            <summary>Maps a domain candle to its DTO representation.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Mappers.CandleMapper.ToDomain(TradingChart.Application.DTOs.CandleDto)">
+            <summary>Maps a DTO back to a domain candle.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Mappers.TickMapper">
+            <summary>Maps between <see cref="T:TradingChart.Domain.Models.Tick"/> domain structs and <see cref="T:TradingChart.Application.DTOs.TickDto"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Mappers.TickMapper.ToDto(TradingChart.Domain.Models.Tick)">
+            <summary>Maps a domain tick to its DTO.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Mappers.TickMapper.ToDomain(TradingChart.Application.DTOs.TickDto)">
+            <summary>Maps a DTO back to a domain tick.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Services.Auth.CurrentSessionStore">
+            <summary>Thread-safe in-process holder for the current authenticated session.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Services.Auth.CurrentSessionStore.Current">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Services.Auth.CurrentSessionStore.Set(TradingChart.Application.DTOs.Auth.UserSessionDto)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Services.Auth.CurrentSessionStore.Clear">
+            <inheritdoc/>
+        </member>
+        <member name="T:TradingChart.Application.Services.Auth.LoginService">
+            <summary>Authenticates users against the user repository using BCrypt password verification.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Services.Auth.LoginService.#ctor(TradingChart.Application.Interfaces.Auth.IUserRepository,TradingChart.Application.Interfaces.Auth.ISessionService)">
+            <summary>Initialises a new <see cref="T:TradingChart.Application.Services.Auth.LoginService"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Services.Auth.LoginService.AuthenticateAsync(System.String,System.String,System.Boolean,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="T:TradingChart.Application.Services.Auth.SessionService">
+            <summary>Manages user session creation, validation, and termination.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Services.Auth.SessionService.#ctor(TradingChart.Application.Interfaces.Auth.ICurrentSessionStore)">
+            <summary>Initialises a new <see cref="T:TradingChart.Application.Services.Auth.SessionService"/>.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Services.Auth.SessionService.CurrentSession">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Services.Auth.SessionService.HasActiveSession">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Services.Auth.SessionService.CreateSessionAsync(TradingChart.Domain.Models.User,System.Boolean,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Services.Auth.SessionService.ValidateSessionAsync(System.String,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Services.Auth.SessionService.EndSessionAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="T:TradingChart.Application.Services.CandleBuilderService">
+            <summary>
+            Consumes a tick stream and builds OHLCV candles in real-time for a given timeframe.
+            Emits both partial (live) candles and closed candles.
+            </summary>
+        </member>
+        <member name="P:TradingChart.Application.Services.CandleBuilderService.ClosedCandles">
+            <summary>Observable of fully closed candles.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Services.CandleBuilderService.PartialCandles">
+            <summary>Observable of the current partially-formed candle (updated on each tick).</summary>
+        </member>
+        <member name="M:TradingChart.Application.Services.CandleBuilderService.#ctor(Microsoft.Extensions.Logging.ILogger{TradingChart.Application.Services.CandleBuilderService})">
+            <summary>Initialises a new <see cref="T:TradingChart.Application.Services.CandleBuilderService"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Services.CandleBuilderService.Start(System.IObservable{TradingChart.Domain.Models.Tick},TradingChart.Domain.Enums.Timeframe)">
+            <summary>
+            Starts building candles from the given tick observable for the specified timeframe.
+            </summary>
+        </member>
+        <member name="M:TradingChart.Application.Services.CandleBuilderService.Dispose">
+            <inheritdoc/>
+        </member>
+        <member name="T:TradingChart.Application.Services.ChartingEngineService">
+            <summary>Implementation of <see cref="T:TradingChart.Application.Interfaces.Charting.IChartingEngine"/> providing data for chart display.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Services.ChartingEngineService.#ctor(TradingChart.Application.Interfaces.Data.ICandleRepository,Microsoft.Extensions.Logging.ILogger{TradingChart.Application.Services.ChartingEngineService})">
+            <summary>Initialises a new <see cref="T:TradingChart.Application.Services.ChartingEngineService"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Services.ChartingEngineService.LoadHistoricalCandlesAsync(TradingChart.Domain.Models.Instrument,TradingChart.Domain.Enums.Timeframe,System.Int32,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Services.ChartingEngineService.ComputeVolumeProfile(System.Collections.Generic.IEnumerable{TradingChart.Domain.Models.Candle},TradingChart.Domain.ValueObjects.Symbol,TradingChart.Domain.Enums.Timeframe)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Services.ChartingEngineService.ComputeDeltaBars(System.Collections.Generic.IEnumerable{TradingChart.Domain.Models.Candle})">
+            <inheritdoc/>
+        </member>
+        <member name="T:TradingChart.Application.Services.InstrumentService">
+            <summary>Application service for instrument search and retrieval.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Services.InstrumentService.#ctor(TradingChart.Application.Interfaces.Factories.IBrokerDataProviderFactory,Microsoft.Extensions.Logging.ILogger{TradingChart.Application.Services.InstrumentService})">
+            <summary>Initialises a new <see cref="T:TradingChart.Application.Services.InstrumentService"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Services.InstrumentService.SearchAsync(System.String,TradingChart.Domain.Enums.BrokerType,System.Nullable{TradingChart.Domain.Enums.AssetClass},System.Threading.CancellationToken)">
+            <summary>Searches for instruments across the specified broker.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Services.InstrumentService.GetDefaultInstrument">
+            <summary>Returns a default NQ Futures instrument for quick startup.</summary>
+        </member>
+        <member name="T:TradingChart.Application.Services.MarketDataAggregatorService">
+            <summary>
+            Aggregates market data from a broker provider and exposes Rx observable streams.
+            Uses a bounded <see cref="T:System.Threading.Channels.Channel`1"/> internally for back-pressure on ticks.
+            </summary>
+        </member>
+        <member name="P:TradingChart.Application.Services.MarketDataAggregatorService.CandleStream">
+            <inheritdoc/>
+        </member>
+        <member name="P:TradingChart.Application.Services.MarketDataAggregatorService.TickStream">
+            <inheritdoc/>
+        </member>
+        <member name="P:TradingChart.Application.Services.MarketDataAggregatorService.DepthStream">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Services.MarketDataAggregatorService.#ctor(TradingChart.Application.Interfaces.Factories.IBrokerDataProviderFactory,Microsoft.Extensions.Logging.ILogger{TradingChart.Application.Services.MarketDataAggregatorService})">
+            <summary>Initialises a new <see cref="T:TradingChart.Application.Services.MarketDataAggregatorService"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Services.MarketDataAggregatorService.SubscribeAsync(TradingChart.Domain.Models.Instrument,TradingChart.Domain.Enums.Timeframe,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Services.MarketDataAggregatorService.UnsubscribeAsync(TradingChart.Domain.Models.Instrument)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Services.MarketDataAggregatorService.SetProvider(TradingChart.Domain.Enums.BrokerType)">
+            <summary>Sets the active broker provider. Call before subscribing.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Services.MarketDataAggregatorService.PublishCandle(TradingChart.Domain.Models.Candle)">
+            <summary>Publishes a candle to the candle stream. Called by CandleBuilderService.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Services.MarketDataAggregatorService.PublishDepth(TradingChart.Domain.Models.MarketDepth)">
+            <summary>Publishes a depth snapshot.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Services.MarketDataAggregatorService.DisposeAsync">
+            <inheritdoc/>
+        </member>
+        <member name="T:TradingChart.Application.Services.SignalEngineService">
+            <summary>
+            Orchestrates multiple <see cref="T:TradingChart.Application.Interfaces.Signals.ISignalStrategy"/> instances and merges their outputs
+            into a single <see cref="P:TradingChart.Application.Services.SignalEngineService.SignalStream"/> observable.
+            </summary>
+        </member>
+        <member name="P:TradingChart.Application.Services.SignalEngineService.SignalStream">
+            <inheritdoc/>
+        </member>
+        <member name="P:TradingChart.Application.Services.SignalEngineService.ActiveStrategyIds">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Services.SignalEngineService.#ctor(TradingChart.Application.Interfaces.Factories.ISignalStrategyFactory,Microsoft.Extensions.Logging.ILogger{TradingChart.Application.Services.SignalEngineService})">
+            <summary>Initialises a new <see cref="T:TradingChart.Application.Services.SignalEngineService"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Services.SignalEngineService.AddStrategy(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Services.SignalEngineService.RemoveStrategy(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Services.SignalEngineService.ProcessCandleAsync(TradingChart.Domain.Models.Candle,System.Collections.Generic.IEnumerable{TradingChart.Domain.Models.Tick},System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Services.SignalEngineService.Dispose">
+            <inheritdoc/>
+        </member>
+        <member name="T:TradingChart.Application.Signals.Strategies.DeltaDivergenceStrategy">
+            <summary>
+            Detects divergence between price and order-flow delta.
+            Higher price high + lower delta high → Short.
+            Lower price low  + higher delta low  → Long.
+            </summary>
+        </member>
+        <member name="F:TradingChart.Application.Signals.Strategies.DeltaDivergenceStrategy.Id">
+            <summary>Factory key used to register and resolve this strategy.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Signals.Strategies.DeltaDivergenceStrategy.StrategyId">
+            <inheritdoc/>
+        </member>
+        <member name="P:TradingChart.Application.Signals.Strategies.DeltaDivergenceStrategy.DisplayName">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Signals.Strategies.DeltaDivergenceStrategy.#ctor(System.Int32)">
+            <summary>Initialises a new <see cref="T:TradingChart.Application.Signals.Strategies.DeltaDivergenceStrategy"/>.</summary>
+            <param name="lookback">Number of bars to look back for the comparison pivot.</param>
+        </member>
+        <member name="M:TradingChart.Application.Signals.Strategies.DeltaDivergenceStrategy.ComputeAsync(System.Collections.Generic.IEnumerable{TradingChart.Domain.Models.Candle},System.Collections.Generic.IEnumerable{TradingChart.Domain.Models.Tick},System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="T:TradingChart.Application.Signals.Strategies.MomentumSlopeStrategy">
+            <summary>
+            Computes a linear regression slope over N candle closing prices.
+            Emits Long when slope exceeds +threshold, Short when below -threshold.
+            Signal strength scales with absolute slope magnitude.
+            </summary>
+        </member>
+        <member name="F:TradingChart.Application.Signals.Strategies.MomentumSlopeStrategy.Id">
+            <summary>Factory key used to register and resolve this strategy.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Signals.Strategies.MomentumSlopeStrategy.StrategyId">
+            <inheritdoc/>
+        </member>
+        <member name="P:TradingChart.Application.Signals.Strategies.MomentumSlopeStrategy.DisplayName">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Signals.Strategies.MomentumSlopeStrategy.#ctor(System.Int32,System.Decimal)">
+            <summary>Initialises a new <see cref="T:TradingChart.Application.Signals.Strategies.MomentumSlopeStrategy"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Signals.Strategies.MomentumSlopeStrategy.ComputeAsync(System.Collections.Generic.IEnumerable{TradingChart.Domain.Models.Candle},System.Collections.Generic.IEnumerable{TradingChart.Domain.Models.Tick},System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="T:TradingChart.Application.Signals.Strategies.SlidingWindowBreakoutStrategy">
+            <summary>
+            Emits Long when price closes above the rolling N-bar high,
+            Short when price closes below the rolling N-bar low.
+            </summary>
+        </member>
+        <member name="F:TradingChart.Application.Signals.Strategies.SlidingWindowBreakoutStrategy.Id">
+            <summary>Factory key used to register and resolve this strategy.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Signals.Strategies.SlidingWindowBreakoutStrategy.StrategyId">
+            <inheritdoc/>
+        </member>
+        <member name="P:TradingChart.Application.Signals.Strategies.SlidingWindowBreakoutStrategy.DisplayName">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Signals.Strategies.SlidingWindowBreakoutStrategy.#ctor(System.Int32)">
+            <summary>Initialises a new <see cref="T:TradingChart.Application.Signals.Strategies.SlidingWindowBreakoutStrategy"/>.</summary>
+        </member>
+        <member name="M:TradingChart.Application.Signals.Strategies.SlidingWindowBreakoutStrategy.ComputeAsync(System.Collections.Generic.IEnumerable{TradingChart.Domain.Models.Candle},System.Collections.Generic.IEnumerable{TradingChart.Domain.Models.Tick},System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="T:TradingChart.Application.Signals.Strategies.VolumeImbalanceStrategy">
+            <summary>
+            Detects candles where buy/sell volume ratio exceeds a configurable threshold.
+            Emits Long on heavy buy imbalance, Short on heavy sell imbalance.
+            </summary>
+        </member>
+        <member name="F:TradingChart.Application.Signals.Strategies.VolumeImbalanceStrategy.Id">
+            <summary>Factory key used to register and resolve this strategy.</summary>
+        </member>
+        <member name="P:TradingChart.Application.Signals.Strategies.VolumeImbalanceStrategy.StrategyId">
+            <inheritdoc/>
+        </member>
+        <member name="P:TradingChart.Application.Signals.Strategies.VolumeImbalanceStrategy.DisplayName">
+            <inheritdoc/>
+        </member>
+        <member name="M:TradingChart.Application.Signals.Strategies.VolumeImbalanceStrategy.#ctor(System.Decimal)">
+            <summary>Initialises a new <see cref="T:TradingChart.Application.Signals.Strategies.VolumeImbalanceStrategy"/>.</summary>
+            <param name="threshold">Ratio threshold (buy/sell or sell/buy) to trigger a signal.</param>
+        </member>
+        <member name="M:TradingChart.Application.Signals.Strategies.VolumeImbalanceStrategy.ComputeAsync(System.Collections.Generic.IEnumerable{TradingChart.Domain.Models.Candle},System.Collections.Generic.IEnumerable{TradingChart.Domain.Models.Tick},System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+    </members>
+</doc>

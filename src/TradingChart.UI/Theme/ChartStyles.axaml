@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Chart-specific brushes -->
+  <SolidColorBrush x:Key="Chart.Candle.Bull"       Color="#26A69A"/>
+  <SolidColorBrush x:Key="Chart.Candle.Bear"       Color="#EF5350"/>
+  <SolidColorBrush x:Key="Chart.Candle.Neutral"    Color="#787B86"/>
+  <SolidColorBrush x:Key="Chart.Volume.Bull"       Color="#3326A69A"/>
+  <SolidColorBrush x:Key="Chart.Volume.Bear"       Color="#33EF5350"/>
+  <SolidColorBrush x:Key="Chart.Grid.Major"        Color="#1E2230"/>
+  <SolidColorBrush x:Key="Chart.Grid.Minor"        Color="#161A25"/>
+  <SolidColorBrush x:Key="Chart.Crosshair"         Color="#9598A1"/>
+  <SolidColorBrush x:Key="Chart.PriceLabel.Bg"     Color="#363A45"/>
+  <SolidColorBrush x:Key="Chart.CurrentPrice.Line" Color="#2962FF"/>
+
+</ResourceDictionary>

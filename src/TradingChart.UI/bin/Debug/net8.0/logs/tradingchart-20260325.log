@@ -1,0 +1,61 @@
+2026-03-25 02:54:03.163 +05:30 [INF] TradingChart starting up...
+2026-03-25 02:54:03.717 +05:30 [INF] Registered signal strategy: VolumeImbalance
+2026-03-25 02:54:03.718 +05:30 [INF] Registered signal strategy: DeltaDivergence
+2026-03-25 02:54:03.718 +05:30 [INF] Registered signal strategy: MomentumSlope
+2026-03-25 02:54:03.718 +05:30 [INF] Registered signal strategy: SlidingWindowBreakout
+2026-03-25 02:54:03.817 +05:30 [INF] Resolved data provider for broker: "Simulated"
+2026-03-25 02:54:03.820 +05:30 [INF] Activated signal strategy: VolumeImbalance
+2026-03-25 02:54:03.821 +05:30 [INF] Activated signal strategy: MomentumSlope
+2026-03-25 02:54:05.335 +05:30 [INF] CandleBuilder started for timeframe "Minute1"
+2026-03-25 02:54:06.022 +05:30 [INF] Initialising TradingChart application...
+2026-03-25 02:54:06.023 +05:30 [INF] Resolved data provider for broker: "Simulated"
+2026-03-25 02:54:06.025 +05:30 [INF] [Simulated] Connecting...
+2026-03-25 02:54:06.025 +05:30 [INF] [Simulated] Generator initialised (BasePrice=21000.0)
+2026-03-25 02:54:06.027 +05:30 [INF] [Simulated] Connected successfully
+2026-03-25 02:54:06.032 +05:30 [INF] Subscribing to NQ ["Minute1"]
+2026-03-25 02:54:06.034 +05:30 [INF] Loading 500 historical candles for NQ ["Minute1"]
+2026-03-25 02:54:06.036 +05:30 [INF] [Simulated] Starting tick stream for NQ
+2026-03-25 02:54:15.312 +05:30 [INF] CandleBuilder started for timeframe "Minute30"
+2026-03-25 02:54:15.312 +05:30 [INF] Loading 500 historical candles for NQ ["Minute30"]
+2026-03-25 02:57:22.802 +05:30 [INF] TradingChart starting up...
+2026-03-25 02:57:22.996 +05:30 [INF] Registered signal strategy: VolumeImbalance
+2026-03-25 02:57:22.998 +05:30 [INF] Registered signal strategy: DeltaDivergence
+2026-03-25 02:57:22.998 +05:30 [INF] Registered signal strategy: MomentumSlope
+2026-03-25 02:57:22.998 +05:30 [INF] Registered signal strategy: SlidingWindowBreakout
+2026-03-25 02:57:23.046 +05:30 [INF] Resolved data provider for broker: "Simulated"
+2026-03-25 02:57:23.049 +05:30 [INF] Activated signal strategy: VolumeImbalance
+2026-03-25 02:57:23.049 +05:30 [INF] Activated signal strategy: MomentumSlope
+2026-03-25 02:57:23.506 +05:30 [INF] CandleBuilder started for timeframe "Minute1"
+2026-03-25 02:57:24.093 +05:30 [INF] Initialising TradingChart application...
+2026-03-25 02:57:24.095 +05:30 [INF] Resolved data provider for broker: "Simulated"
+2026-03-25 02:57:24.097 +05:30 [INF] [Simulated] Connecting...
+2026-03-25 02:57:24.097 +05:30 [INF] [Simulated] Generator initialised (BasePrice=21000.0)
+2026-03-25 02:57:24.099 +05:30 [INF] [Simulated] Connected successfully
+2026-03-25 02:57:24.107 +05:30 [INF] Subscribing to NQ ["Minute1"]
+2026-03-25 02:57:24.110 +05:30 [INF] Loading 500 historical candles for NQ ["Minute1"]
+2026-03-25 02:57:24.110 +05:30 [INF] [Simulated] Starting tick stream for NQ
+2026-03-25 02:57:32.585 +05:30 [INF] [Simulated] Disconnecting...
+2026-03-25 02:57:32.585 +05:30 [INF] [Simulated] Disconnected
+2026-03-25 02:57:34.677 +05:30 [INF] Resolved data provider for broker: "Simulated"
+2026-03-25 02:57:34.679 +05:30 [INF] [Simulated] Connecting...
+2026-03-25 02:57:34.679 +05:30 [INF] [Simulated] Generator initialised (BasePrice=21000.0)
+2026-03-25 02:57:34.679 +05:30 [INF] [Simulated] Connected successfully
+2026-03-25 02:57:40.134 +05:30 [INF] Instrument search: 'XAUUSD' on "Simulated"
+2026-03-25 02:57:40.134 +05:30 [INF] Resolved data provider for broker: "Simulated"
+2026-03-25 02:57:46.215 +05:30 [INF] CandleBuilder started for timeframe "Minute30"
+2026-03-25 02:57:46.215 +05:30 [INF] Loading 500 historical candles for NQ ["Minute30"]
+2026-03-25 02:57:48.633 +05:30 [INF] [Simulated] Disconnecting...
+2026-03-25 02:57:48.633 +05:30 [INF] [Simulated] Disconnected
+2026-03-25 02:57:49.270 +05:30 [INF] Resolved data provider for broker: "InteractiveBrokers"
+2026-03-25 02:57:49.270 +05:30 [INF] [InteractiveBrokers] Connecting...
+2026-03-25 02:57:49.271 +05:30 [INF] [IB] Connecting to 127.0.0.1:7497 (ClientId=1)
+2026-03-25 02:57:49.362 +05:30 [INF] [IB] Connected
+2026-03-25 02:57:49.362 +05:30 [INF] [InteractiveBrokers] Connected successfully
+2026-03-25 02:57:51.849 +05:30 [INF] Instrument search: 'XAUUSD' on "Simulated"
+2026-03-25 02:57:51.849 +05:30 [INF] Resolved data provider for broker: "Simulated"
+2026-03-25 02:57:52.025 +05:30 [INF] Instrument search: 'XAUUSD' on "Simulated"
+2026-03-25 02:57:52.025 +05:30 [INF] Resolved data provider for broker: "Simulated"
+2026-03-25 02:57:52.208 +05:30 [INF] Instrument search: 'XAUUSD' on "Simulated"
+2026-03-25 02:57:52.208 +05:30 [INF] Resolved data provider for broker: "Simulated"
+2026-03-25 02:57:52.354 +05:30 [INF] Instrument search: 'XAUUSD' on "Simulated"
+2026-03-25 02:57:52.354 +05:30 [INF] Resolved data provider for broker: "Simulated"

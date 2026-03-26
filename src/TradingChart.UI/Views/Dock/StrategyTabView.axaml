@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TradingChart.UI.ViewModels.Dock"
+             x:Class="TradingChart.UI.Views.Dock.StrategyTabView"
+             x:DataType="vm:StrategyTabViewModel"
+             Background="#131722">
+
+  <!-- Toolbar -->
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="36" Background="#161A25"
+            BorderBrush="#1C2030" BorderThickness="0,0,0,1" Padding="12,0">
+      <Grid>
+        <TextBlock Text="STRATEGY LAB" FontSize="13" FontWeight="SemiBold"
+                   Foreground="#787B86" VerticalAlignment="Center"/>
+        <TextBlock Text="Phase 3 — Coming Soon" FontSize="10"
+                   Foreground="#4C525E" VerticalAlignment="Center"
+                   HorizontalAlignment="Right"/>
+      </Grid>
+    </Border>
+
+    <!-- Content -->
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+      <StackPanel Spacing="12" HorizontalAlignment="Center">
+        <TextBlock Text="Strategy Development Environment"
+                   FontSize="16" FontWeight="SemiBold"
+                   Foreground="#787B86" HorizontalAlignment="Center"/>
+        <TextBlock MaxWidth="400" TextWrapping="Wrap" TextAlignment="Center"
+                   FontSize="13" Foreground="#4C525E" LineHeight="20">
+          This workspace is reserved for custom strategy development.
+          Each strategy can define its own chart type, data feeds, and visual components.
+        </TextBlock>
+        <Button Content="Open Strategy in Phase 3"
+                IsEnabled="False"
+                HorizontalAlignment="Center"
+                Background="#2A2E39" Foreground="#4C525E"
+                Height="32" Padding="16,0" Margin="0,16,0,0"/>
+      </StackPanel>
+    </Grid>
+  </DockPanel>
+</UserControl>

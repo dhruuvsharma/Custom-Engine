@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TradingChart.UI.ViewModels.Dock"
+             xmlns:controls="using:TradingChart.UI.Controls"
+             x:Class="TradingChart.UI.Views.Dock.ChartDocumentView"
+             x:DataType="vm:ChartDocumentViewModel"
+             Background="#131722">
+
+  <Grid RowDefinitions="32,*,80,20">
+
+    <!-- Chart header -->
+    <Border Grid.Row="0" Background="#161A25"
+            BorderBrush="#1C2030" BorderThickness="0,0,0,1"
+            Padding="8,0">
+      <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+        <Border Background="#252B3B" CornerRadius="3" Padding="6,2">
+          <TextBlock Text="{Binding Symbol}"
+                     FontSize="13" FontWeight="Bold" Foreground="#D1D4DC"/>
+        </Border>
+        <TextBlock Text="{Binding Timeframe}"
+                   FontSize="11" Foreground="#787B86" VerticalAlignment="Center"/>
+      </StackPanel>
+    </Border>
+
+    <!-- Candlestick chart -->
+    <controls:CandlestickChart Grid.Row="1"/>
+
+    <!-- Volume chart -->
+    <controls:VolumeChart Grid.Row="2"/>
+
+    <!-- Footer -->
+    <Border Grid.Row="3" Background="#161A25"
+            BorderBrush="#1C2030" BorderThickness="0,1,0,0"
+            Padding="8,0">
+      <TextBlock Text="Auto Scale  100%"
+                 FontSize="10" Foreground="#4C525E"
+                 VerticalAlignment="Center" HorizontalAlignment="Right"/>
+    </Border>
+
+  </Grid>
+</UserControl>

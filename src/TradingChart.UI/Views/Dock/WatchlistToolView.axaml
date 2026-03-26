@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TradingChart.UI.ViewModels.Dock"
+             x:Class="TradingChart.UI.Views.Dock.WatchlistToolView"
+             x:DataType="vm:WatchlistToolViewModel"
+             Background="#161A25">
+
+  <DockPanel>
+    <!-- Header -->
+    <Border DockPanel.Dock="Top" Height="28"
+            BorderBrush="#1C2030" BorderThickness="0,0,0,1"
+            Padding="8,0">
+      <Grid>
+        <TextBlock Text="WATCHLIST" FontSize="10" FontWeight="Medium"
+                   Foreground="#787B86" VerticalAlignment="Center"/>
+      </Grid>
+    </Border>
+
+    <!-- List placeholder -->
+    <ScrollViewer>
+      <StackPanel>
+        <TextBlock Text="No instruments" FontSize="11"
+                   Foreground="#4C525E" HorizontalAlignment="Center"
+                   Margin="0,20,0,0"/>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

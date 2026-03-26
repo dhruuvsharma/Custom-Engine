@@ -1,0 +1,100 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Background colors -->
+  <Color x:Key="TV.Background.Primary">#0F1012</Color>
+  <Color x:Key="TV.Background.Secondary">#161A25</Color>
+  <Color x:Key="TV.Background.Tertiary">#1E2230</Color>
+  <Color x:Key="TV.Background.Elevated">#252B3B</Color>
+  <Color x:Key="TV.Background.Input">#2A2E39</Color>
+  <Color x:Key="TV.Background.Hover">#2F3545</Color>
+  <Color x:Key="TV.Background.Selected">#363D52</Color>
+  <Color x:Key="TV.Background.Chart">#131722</Color>
+
+  <SolidColorBrush x:Key="TV.Brush.Background.Primary"   Color="{StaticResource TV.Background.Primary}"/>
+  <SolidColorBrush x:Key="TV.Brush.Background.Secondary" Color="{StaticResource TV.Background.Secondary}"/>
+  <SolidColorBrush x:Key="TV.Brush.Background.Tertiary"  Color="{StaticResource TV.Background.Tertiary}"/>
+  <SolidColorBrush x:Key="TV.Brush.Background.Elevated"  Color="{StaticResource TV.Background.Elevated}"/>
+  <SolidColorBrush x:Key="TV.Brush.Background.Input"     Color="{StaticResource TV.Background.Input}"/>
+  <SolidColorBrush x:Key="TV.Brush.Background.Hover"     Color="{StaticResource TV.Background.Hover}"/>
+  <SolidColorBrush x:Key="TV.Brush.Background.Selected"  Color="{StaticResource TV.Background.Selected}"/>
+  <SolidColorBrush x:Key="TV.Brush.Background.Chart"     Color="{StaticResource TV.Background.Chart}"/>
+
+  <!-- Border colors -->
+  <Color x:Key="TV.Border.Default">#2A2E39</Color>
+  <Color x:Key="TV.Border.Subtle">#1E2230</Color>
+  <Color x:Key="TV.Border.Focus">#2962FF</Color>
+  <Color x:Key="TV.Border.Divider">#1C2030</Color>
+
+  <SolidColorBrush x:Key="TV.Brush.Border.Default"  Color="{StaticResource TV.Border.Default}"/>
+  <SolidColorBrush x:Key="TV.Brush.Border.Subtle"   Color="{StaticResource TV.Border.Subtle}"/>
+  <SolidColorBrush x:Key="TV.Brush.Border.Focus"    Color="{StaticResource TV.Border.Focus}"/>
+  <SolidColorBrush x:Key="TV.Brush.Border.Divider"  Color="{StaticResource TV.Border.Divider}"/>
+
+  <!-- Text colors -->
+  <Color x:Key="TV.Text.Primary">#D1D4DC</Color>
+  <Color x:Key="TV.Text.Secondary">#787B86</Color>
+  <Color x:Key="TV.Text.Tertiary">#4C525E</Color>
+  <Color x:Key="TV.Text.Accent">#2962FF</Color>
+  <Color x:Key="TV.Text.Inverse">#0F1012</Color>
+  <Color x:Key="TV.Text.OnPrimary">#FFFFFF</Color>
+
+  <SolidColorBrush x:Key="TV.Brush.Text.Primary"   Color="{StaticResource TV.Text.Primary}"/>
+  <SolidColorBrush x:Key="TV.Brush.Text.Secondary" Color="{StaticResource TV.Text.Secondary}"/>
+  <SolidColorBrush x:Key="TV.Brush.Text.Tertiary"  Color="{StaticResource TV.Text.Tertiary}"/>
+  <SolidColorBrush x:Key="TV.Brush.Text.Accent"    Color="{StaticResource TV.Text.Accent}"/>
+  <SolidColorBrush x:Key="TV.Brush.Text.OnPrimary" Color="{StaticResource TV.Text.OnPrimary}"/>
+
+  <!-- Market colors -->
+  <Color x:Key="TV.Market.Up">#26A69A</Color>
+  <Color x:Key="TV.Market.Down">#EF5350</Color>
+  <Color x:Key="TV.Market.Neutral">#787B86</Color>
+  <Color x:Key="TV.Market.Up.Light">#3326A69A</Color>
+  <Color x:Key="TV.Market.Down.Light">#33EF5350</Color>
+
+  <SolidColorBrush x:Key="TV.Brush.Market.Up"         Color="{StaticResource TV.Market.Up}"/>
+  <SolidColorBrush x:Key="TV.Brush.Market.Down"        Color="{StaticResource TV.Market.Down}"/>
+  <SolidColorBrush x:Key="TV.Brush.Market.Neutral"     Color="{StaticResource TV.Market.Neutral}"/>
+  <SolidColorBrush x:Key="TV.Brush.Market.Up.Light"    Color="{StaticResource TV.Market.Up.Light}"/>
+  <SolidColorBrush x:Key="TV.Brush.Market.Down.Light"  Color="{StaticResource TV.Market.Down.Light}"/>
+
+  <!-- Accent colors -->
+  <Color x:Key="TV.Accent.Blue">#2962FF</Color>
+  <Color x:Key="TV.Accent.Blue.Hover">#1E53E5</Color>
+  <Color x:Key="TV.Accent.Blue.Light">#222962FF</Color>
+  <Color x:Key="TV.Accent.Orange">#FF9800</Color>
+  <Color x:Key="TV.Accent.Purple">#9C27B0</Color>
+  <Color x:Key="TV.Accent.Yellow">#FFEB3B</Color>
+
+  <SolidColorBrush x:Key="TV.Brush.Accent.Blue"       Color="{StaticResource TV.Accent.Blue}"/>
+  <SolidColorBrush x:Key="TV.Brush.Accent.Blue.Hover" Color="{StaticResource TV.Accent.Blue.Hover}"/>
+  <SolidColorBrush x:Key="TV.Brush.Accent.Blue.Light" Color="{StaticResource TV.Accent.Blue.Light}"/>
+  <SolidColorBrush x:Key="TV.Brush.Accent.Orange"     Color="{StaticResource TV.Accent.Orange}"/>
+
+  <!-- Status colors -->
+  <Color x:Key="TV.Status.Connected">#26A69A</Color>
+  <Color x:Key="TV.Status.Connecting">#FF9800</Color>
+  <Color x:Key="TV.Status.Disconnected">#EF5350</Color>
+  <Color x:Key="TV.Status.Unknown">#787B86</Color>
+
+  <SolidColorBrush x:Key="TV.Brush.Status.Connected"    Color="{StaticResource TV.Status.Connected}"/>
+  <SolidColorBrush x:Key="TV.Brush.Status.Connecting"   Color="{StaticResource TV.Status.Connecting}"/>
+  <SolidColorBrush x:Key="TV.Brush.Status.Disconnected" Color="{StaticResource TV.Status.Disconnected}"/>
+
+  <!-- Chart colors -->
+  <Color x:Key="TV.Chart.Grid.Major">#1E2230</Color>
+  <Color x:Key="TV.Chart.Grid.Minor">#161A25</Color>
+  <Color x:Key="TV.Chart.Crosshair">#9598A1</Color>
+  <Color x:Key="TV.Chart.Crosshair.Label">#363A45</Color>
+
+  <SolidColorBrush x:Key="TV.Brush.Chart.Grid.Major"      Color="{StaticResource TV.Chart.Grid.Major}"/>
+  <SolidColorBrush x:Key="TV.Brush.Chart.Grid.Minor"      Color="{StaticResource TV.Chart.Grid.Minor}"/>
+  <SolidColorBrush x:Key="TV.Brush.Chart.Crosshair"       Color="{StaticResource TV.Chart.Crosshair}"/>
+  <SolidColorBrush x:Key="TV.Brush.Chart.Crosshair.Label" Color="{StaticResource TV.Chart.Crosshair.Label}"/>
+
+  <!-- Signal colors -->
+  <SolidColorBrush x:Key="TV.Brush.Signal.Long"    Color="{StaticResource TV.Market.Up}"/>
+  <SolidColorBrush x:Key="TV.Brush.Signal.Short"   Color="{StaticResource TV.Market.Down}"/>
+  <SolidColorBrush x:Key="TV.Brush.Signal.Neutral" Color="{StaticResource TV.Market.Neutral}"/>
+
+</ResourceDictionary>

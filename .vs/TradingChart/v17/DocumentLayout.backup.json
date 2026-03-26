@@ -1,0 +1,88 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Claude\\Custom Engine\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B801BD88-7B95-408C-897A-539F0CB12105}|src\\TradingChart.UI\\TradingChart.UI.csproj|d:\\claude\\custom engine\\src\\tradingchart.ui\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B801BD88-7B95-408C-897A-539F0CB12105}|src\\TradingChart.UI\\TradingChart.UI.csproj|solutionrelative:src\\tradingchart.ui\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{05DF38A6-E86A-4AD9-805B-C8B91FE3B620}|src\\TradingChart.Application\\TradingChart.Application.csproj|d:\\claude\\custom engine\\src\\tradingchart.application\\services\\auth\\loginservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{05DF38A6-E86A-4AD9-805B-C8B91FE3B620}|src\\TradingChart.Application\\TradingChart.Application.csproj|solutionrelative:src\\tradingchart.application\\services\\auth\\loginservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B801BD88-7B95-408C-897A-539F0CB12105}|src\\TradingChart.UI\\TradingChart.UI.csproj|d:\\claude\\custom engine\\src\\tradingchart.ui\\dependencyinjection\\uiserviceextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B801BD88-7B95-408C-897A-539F0CB12105}|src\\TradingChart.UI\\TradingChart.UI.csproj|solutionrelative:src\\tradingchart.ui\\dependencyinjection\\uiserviceextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{92F5D37C-41D5-4E46-A66A-1B942798FA46}|src\\TradingChart.Infrastructure\\TradingChart.Infrastructure.csproj|d:\\claude\\custom engine\\src\\tradingchart.infrastructure\\auth\\defaultuserseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{92F5D37C-41D5-4E46-A66A-1B942798FA46}|src\\TradingChart.Infrastructure\\TradingChart.Infrastructure.csproj|solutionrelative:src\\tradingchart.infrastructure\\auth\\defaultuserseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "LoginViewModel.cs",
+              "DocumentMoniker": "D:\\Claude\\Custom Engine\\src\\TradingChart.UI\\ViewModels\\LoginViewModel.cs",
+              "RelativeDocumentMoniker": "src\\TradingChart.UI\\ViewModels\\LoginViewModel.cs",
+              "ToolTip": "D:\\Claude\\Custom Engine\\src\\TradingChart.UI\\ViewModels\\LoginViewModel.cs",
+              "RelativeToolTip": "src\\TradingChart.UI\\ViewModels\\LoginViewModel.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAYwDcAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-25T19:35:16.407Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "UiServiceExtensions.cs",
+              "DocumentMoniker": "D:\\Claude\\Custom Engine\\src\\TradingChart.UI\\DependencyInjection\\UiServiceExtensions.cs",
+              "RelativeDocumentMoniker": "src\\TradingChart.UI\\DependencyInjection\\UiServiceExtensions.cs",
+              "ToolTip": "D:\\Claude\\Custom Engine\\src\\TradingChart.UI\\DependencyInjection\\UiServiceExtensions.cs",
+              "RelativeToolTip": "src\\TradingChart.UI\\DependencyInjection\\UiServiceExtensions.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAwCAAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-25T19:34:59.057Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "LoginService.cs",
+              "DocumentMoniker": "D:\\Claude\\Custom Engine\\src\\TradingChart.Application\\Services\\Auth\\LoginService.cs",
+              "RelativeDocumentMoniker": "src\\TradingChart.Application\\Services\\Auth\\LoginService.cs",
+              "ToolTip": "D:\\Claude\\Custom Engine\\src\\TradingChart.Application\\Services\\Auth\\LoginService.cs",
+              "RelativeToolTip": "src\\TradingChart.Application\\Services\\Auth\\LoginService.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAAwA0AAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-25T19:34:33.539Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DefaultUserSeeder.cs",
+              "DocumentMoniker": "D:\\Claude\\Custom Engine\\src\\TradingChart.Infrastructure\\Auth\\DefaultUserSeeder.cs",
+              "RelativeDocumentMoniker": "src\\TradingChart.Infrastructure\\Auth\\DefaultUserSeeder.cs",
+              "ToolTip": "D:\\Claude\\Custom Engine\\src\\TradingChart.Infrastructure\\Auth\\DefaultUserSeeder.cs",
+              "RelativeToolTip": "src\\TradingChart.Infrastructure\\Auth\\DefaultUserSeeder.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-25T19:33:59.256Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

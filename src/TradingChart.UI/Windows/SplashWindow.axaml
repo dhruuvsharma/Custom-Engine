@@ -1,0 +1,52 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TradingChart.UI.ViewModels"
+        x:Class="TradingChart.UI.Windows.SplashWindow"
+        x:DataType="vm:SplashViewModel"
+        Width="480" Height="320"
+        CanResize="False"
+        ShowInTaskbar="False"
+        SystemDecorations="None"
+        WindowStartupLocation="CenterScreen"
+        Background="#0F1012">
+
+  <Grid RowDefinitions="0.4*,0.3*,0.3*" Margin="24">
+
+    <!-- Top: Icon + Title -->
+    <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8">
+      <TextBlock Text="TradingChart"
+                 FontSize="22" FontWeight="SemiBold"
+                 Foreground="#D1D4DC"
+                 HorizontalAlignment="Center"/>
+      <TextBlock Text="Professional Trading Platform"
+                 FontSize="11" Foreground="#787B86"
+                 HorizontalAlignment="Center"/>
+    </StackPanel>
+
+    <!-- Middle: Progress bar -->
+    <StackPanel Grid.Row="1" VerticalAlignment="Center" Spacing="8">
+      <ProgressBar Value="{Binding ProgressValue}"
+                   Minimum="0" Maximum="100"
+                   Height="3"
+                   Foreground="#2962FF"
+                   Background="#252B3B"
+                   CornerRadius="2"/>
+    </StackPanel>
+
+    <!-- Bottom: Stage message + version -->
+    <Grid Grid.Row="2" VerticalAlignment="Center">
+      <StackPanel HorizontalAlignment="Center" Spacing="4">
+        <TextBlock Text="{Binding StageMessage}"
+                   FontSize="11" Foreground="#787B86"
+                   HorizontalAlignment="Center"/>
+        <TextBlock Text="{Binding ProgressValue, StringFormat={}{0:F0}%}"
+                   FontSize="10" Foreground="#4C525E"
+                   HorizontalAlignment="Center"/>
+      </StackPanel>
+      <TextBlock Text="{Binding AppVersion, StringFormat=v{0}}"
+                 FontSize="10" Foreground="#4C525E"
+                 HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+    </Grid>
+
+  </Grid>
+</Window>

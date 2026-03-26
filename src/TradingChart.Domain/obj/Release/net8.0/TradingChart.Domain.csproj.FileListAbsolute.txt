@@ -1,0 +1,13 @@
+D:\Claude\Custom Engine\src\TradingChart.Domain\bin\Release\net8.0\TradingChart.Domain.deps.json
+D:\Claude\Custom Engine\src\TradingChart.Domain\bin\Release\net8.0\TradingChart.Domain.dll
+D:\Claude\Custom Engine\src\TradingChart.Domain\bin\Release\net8.0\TradingChart.Domain.pdb
+D:\Claude\Custom Engine\src\TradingChart.Domain\bin\Release\net8.0\TradingChart.Domain.xml
+D:\Claude\Custom Engine\src\TradingChart.Domain\obj\Release\net8.0\TradingChart.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\Claude\Custom Engine\src\TradingChart.Domain\obj\Release\net8.0\TradingChart.Domain.AssemblyInfoInputs.cache
+D:\Claude\Custom Engine\src\TradingChart.Domain\obj\Release\net8.0\TradingChart.Domain.AssemblyInfo.cs
+D:\Claude\Custom Engine\src\TradingChart.Domain\obj\Release\net8.0\TradingChart.Domain.csproj.CoreCompileInputs.cache
+D:\Claude\Custom Engine\src\TradingChart.Domain\obj\Release\net8.0\TradingChart.Domain.dll
+D:\Claude\Custom Engine\src\TradingChart.Domain\obj\Release\net8.0\refint\TradingChart.Domain.dll
+D:\Claude\Custom Engine\src\TradingChart.Domain\obj\Release\net8.0\TradingChart.Domain.xml
+D:\Claude\Custom Engine\src\TradingChart.Domain\obj\Release\net8.0\TradingChart.Domain.pdb
+D:\Claude\Custom Engine\src\TradingChart.Domain\obj\Release\net8.0\ref\TradingChart.Domain.dll
